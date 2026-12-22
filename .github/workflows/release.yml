@@ -1,0 +1,21 @@
+name: Release the installer
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(jq -r .version latest.json)
+          gh release view "v$V" > /dev/null 2>&1 && exit 0
+          git show "v$V:B-sides-Setup.exe" > B-sides-Setup.exe
+          echo "$(jq -r .sha256 latest.json)  B-sides-Setup.exe" | sha256sum -c
+          gh release create "v$V" B-sides-Setup.exe --verify-tag --latest --title "B-sides $V" --notes "Download **B-sides-Setup.exe** and open it. Needs Windows 10 or 11."
