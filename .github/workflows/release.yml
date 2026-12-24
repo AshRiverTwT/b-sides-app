@@ -15,7 +15,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(jq -r .version latest.json)
-          gh release view "v$V" > /dev/null 2>&1 && exit 0
+          gh release view "v$V" --json assets --jq '.assets[].name' 2> /dev/null | grep -qx B-sides-Setup.exe && exit 0
           git show "v$V:B-sides-Setup.exe" > B-sides-Setup.exe
           echo "$(jq -r .sha256 latest.json)  B-sides-Setup.exe" | sha256sum -c
+          # The release is there already when its tag was made on GitHub's own page.
+          if gh release view "v$V" > /dev/null 2>&1; then gh release upload "v$V" B-sides-Setup.exe; exit; fi
           gh release create "v$V" B-sides-Setup.exe --verify-tag --latest --title "B-sides $V" --notes "Download **B-sides-Setup.exe** and open it. Needs Windows 10 or 11."
