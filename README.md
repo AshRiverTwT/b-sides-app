@@ -4,7 +4,7 @@
 
 A music player for the songs on your PC. Control it from your phone.
 
-**[Download B-sides for Windows](https://github.com/AshRiverTwT/b-sides-app/releases/download/v1.4.0/B-sides-Setup.exe)**
+**[Download B-sides for Windows](https://github.com/AshRiverTwT/b-sides-app/releases/download/v1.4.1/B-sides-Setup.exe)**
 
 Needs Windows 10 or 11 and a processor with AVX2 (most since 2013). No admin password needed.
 
